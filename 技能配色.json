@@ -1,0 +1,65 @@
+{
+ "_術語口徑": "全檔名稱、術語與解釋一律以台服繁中官方用語為準；禁止日文原文、日服縮寫（如「速本能」「スピ本能」）與國服簡稱。設施寫全稱：速度／持久力／力量／意志力／智力；Lv3 分岔寫「本能全開」或「熟練技巧」。",
+ "version": 3,
+ "updated": "2026-12-11",
+ "note": "技能標籤配色唯一真源。v3：背景統一改淡底（照 技能晶片_兩方案.png 的 B 方案），只留官方色 1px 描邊區分——橙＝速度／加速／視野（普通技能）、青藍＝回復、綠＝條件、紅＝妨害。",
+ "order": [
+  "spd",
+  "acc",
+  "rec",
+  "con",
+  "deb",
+  "vw",
+  "uni"
+ ],
+ "types": {
+  "spd": {
+   "label": "速度",
+   "bg": "#fff0d6",
+   "fg": "#5a3d0a",
+   "border": "#f0b030"
+  },
+  "acc": {
+   "label": "加速",
+   "bg": "#fff0d6",
+   "fg": "#5a3d0a",
+   "border": "#f0b030"
+  },
+  "rec": {
+   "label": "回復",
+   "bg": "#dceeff",
+   "fg": "#0a2c4d",
+   "border": "#5aa8ef"
+  },
+  "con": {
+   "label": "條件",
+   "bg": "#e0f8e4",
+   "fg": "#0d3a18",
+   "border": "#5ec46a"
+  },
+  "deb": {
+   "label": "妨害",
+   "bg": "#ffe2e2",
+   "fg": "#4a1010",
+   "border": "#e35b5b"
+  },
+  "vw": {
+   "label": "視野",
+   "bg": "#fff0d6",
+   "fg": "#5a3d0a",
+   "border": "#f0b030"
+  },
+  "uni": {
+   "label": "獨特",
+   "bg": "linear-gradient(100deg,#9fe7b6 0%,#9edced 34%,#c2a7ec 66%,#f0a4d6 100%)",
+   "fg": "#6f3418",
+   "border": "#8ecfa6"
+  }
+ },
+ "gold": {
+  "star": "★",
+  "color": "#ffcf4d",
+  "size": "10px",
+  "pos": "top:-7px;right:-5px"
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "_術語口徑": "全檔名稱、術語與解釋一律以台服繁中官方用語為準；禁止日文原文、日服縮寫（如「速本能」「スピ本能」）與國服簡稱。設施寫全稱：速度／持久力／力量／意志力／智力；Lv3 分岔寫「本能全開」或「熟練技巧」。",
+  "version": 1,
+  "updated": "2026-12-05",
+  "locale": "zh-TW",
+  "note": "台服繁中術語字典。外部資料站補充時只取台服譯名，禁止日文原文、日服詞與其他服譯名。",
+  "distance": [
+    {"key": "1", "name": "短距離", "short": "短"},
+    {"key": "2", "name": "一哩", "short": "哩"},
+    {"key": "3", "name": "中距離", "short": "中"},
+    {"key": "4", "name": "長距離", "short": "長"}
+  ],
+  "style": [
+    {"key": "1", "name": "領頭", "short": "領頭"},
+    {"key": "2", "name": "前列", "short": "前列"},
+    {"key": "3", "name": "居中", "short": "居中"},
+    {"key": "4", "name": "後追", "short": "後追"}
+  ],
+  "ground": [
+    {"key": "turf", "name": "草地", "min_rank": 5},
+    {"key": "dirt", "name": "沙地", "min_rank": 4}
+  ],
+  "position": [
+    {"key": "速度", "icon": "obtain_00", "types": ["速度"]},
+    {"key": "力量", "icon": "obtain_02", "types": ["力量"]},
+    {"key": "持久力", "icon": "obtain_01", "types": ["持久力"]},
+    {"key": "意志力", "icon": "obtain_03", "types": ["意志力"]},
+    {"key": "智力", "icon": "obtain_04", "types": ["智力"]},
+    {"key": "友人團體", "icon": "obtain_05", "types": ["友人", "團體"]}
+  ],
+  "aptitude_rank": {"S": 7, "A": 6, "B": 5, "C": 4, "D": 3, "E": 2, "F": 1, "G": 0},
+  "rarity": ["SSR", "SR", "R"],
+  "limit_break": {"max": 4, "unit": "凸"},
+  "level_tier": {"high": 50, "mid": 45, "low": 30}
+}

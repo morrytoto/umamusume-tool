@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支援卡庫總覽｜賽馬娘 繁中服</title>
+<style>
+  :root{
+    --bg:#101218; --panel:#181b23; --panel2:#1e222c; --line:#2b303c;
+    --text:#e8eaf0; --muted:#8b93a5; --gold:#e8c46a;
+    --speed:#4fc3f7; --stamina:#7cb8ff; --power:#ff9f5a; --guts:#ff7a9c; --wit:#5ad1a5; --friend:#c9a4ff;
+    --splus:#ffd24d; --s:#ffb03a; --a:#7ad3a0; --b:#7fa8d8; --c:#8b93a5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+       font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1500px;margin:0 auto;padding:34px 26px 70px}
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--muted);font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-size:13px}
+  .chip b{color:var(--gold);font-size:16px;margin-right:4px}
+
+  .verdict{background:linear-gradient(180deg,#1d2130,#171a22);border:1px solid #3a4258;
+           border-radius:14px;padding:20px 22px;margin:24px 0 30px}
+  .verdict h2{margin:0 0 14px;font-size:16px;color:var(--gold);letter-spacing:.5px}
+  .verdict ol{margin:0;padding-left:20px}
+  .verdict li{margin-bottom:9px}
+  .verdict li b{color:#fff}
+  .fix{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:6px;background:#3a2a1a;
+       color:#ffcf8a;font-size:12px}
+
+  section{margin-top:36px}
+  .sechead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .sechead h2{margin:0;font-size:18px;letter-spacing:.5px}
+  .tag{font-size:12px;color:var(--muted)}
+  .bar{height:3px;border-radius:2px;flex:0 0 46px}
+  .t-speed{background:var(--speed)} .t-stamina{background:var(--stamina)}
+  .t-power{background:var(--power)} .t-guts{background:var(--guts)}
+  .t-wit{background:var(--wit)} .t-friend{background:var(--friend)}
+
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  table{width:100%;min-width:1230px;border-collapse:collapse}
+  th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{position:sticky;top:0;background:#20242f;font-size:12px;color:var(--muted);
+           font-weight:600;letter-spacing:.5px;white-space:nowrap;z-index:2}
+  tbody tr:hover{background:var(--panel2)}
+  .cardname{font-weight:600;color:#fff;display:block;font-size:13px}
+  .cardchar{color:var(--muted);font-size:12px}
+  td.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.num.hi{color:var(--gold);font-weight:700}
+  td.num.dim{color:#565e70}
+  .rar{font-size:11px;padding:1px 6px;border-radius:5px;background:#2c3444;color:#a9b6cc;white-space:nowrap}
+  .rar.ssr{background:#3a2f1b;color:#f0c675}
+  .mlb{font-size:11px;color:#7ad3a0}
+  .use{min-width:210px;font-size:13px}
+  .small{min-width:150px;font-size:12.5px;color:#c7ccda}
+  .grade{text-align:center;font-weight:800;font-size:15px;white-space:nowrap}
+  .g-S\+{color:var(--splus)} .g-S{color:var(--s)} .g-A{color:var(--a)} .g-B{color:var(--b)} .g-C{color:var(--c)}
+  .um{text-align:center;white-space:nowrap;font-size:13px}
+  .um.y{color:var(--a);font-weight:700}
+  .um.half{color:#8fa3c4}
+
+  .legend{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0 0;color:var(--muted);font-size:12.5px}
+  .legend span b{font-weight:800}
+  .legend .g-S\+{color:var(--splus)} .legend .g-S{color:var(--s)} .legend .g-A{color:var(--a)}
+  .legend .g-B{color:var(--b)} .legend .g-C{color:var(--c)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:16px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .box h3{margin:0 0 8px;font-size:14.5px;color:var(--gold)}
+  .box p,.box li{font-size:13px;color:#cfd5e2}
+  .box ul{margin:6px 0 0;padding-left:18px}
+  .box ul li{margin-bottom:6px}
+
+  .prio{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .prio table{min-width:auto;width:100%}
+  .prio td,.prio th{font-size:13px}
+  .rank{font-weight:800;color:var(--gold);text-align:center;width:56px}
+
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:#6d7688;font-size:12px}
+
+  .cwrap{display:flex;gap:11px;align-items:flex-start}
+  .thumb{width:54px;height:72px;object-fit:cover;border-radius:7px;border:1px solid #333a49;
+         flex:0 0 auto;background:#0c0e13;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .cmeta{min-width:0}
+  td:has(.cwrap){min-width:250px}
+  td:nth-child(2){white-space:nowrap;min-width:96px}
+.dist{color:#8fd3ff;font-weight:600;white-space:nowrap}.pos{color:#ffd28f;font-weight:600;white-space:nowrap}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>支援卡庫總覽 <span>／自有卡庫・台服總庫</span></h1>
+    <div class="sub">賽馬娘 Pretty Derby 繁中服（KOMOE）・支援卡等級與凸數取自支援卡庫，總庫為台服全量</div>
+    <div class="chips"></div>
+  </header>
+
+  <section></section><section></section><section></section><section></section><section></section><section></section>
+  <footer>資料來源：GameTora・支援卡資料依遊戲內公告與圖鑑整理</footer>
+</body>
+</html>

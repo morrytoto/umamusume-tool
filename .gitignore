@@ -1,0 +1,31 @@
+# 執行期下載／產生（不進 Git）
+/gametora_data/_data/
+/gametora_data/raw/
+/gametora_data/characters.json
+/gametora_data/supports.json
+/gametora_data/skills.json
+/gametora_data/相性關係.json
+/gametora_data/索引.html
+/gametora_data/更新*.log
+/uma_assets/
+/cards/
+/cards_thumb/
+/backup/
+/_build.log
+/_abort.flag
+/__pycache__/
+*.pyc
+# 由生成器產出的頁面
+/配卡百科.html
+/自有馬娘庫.html
+/支援卡庫總覽.html
+/種馬配型庫.html
+/因子評分.html
+/父母推薦.html
+/達成度.html
+/_parents.json
+/_tendency.json
+/_deck_cache.json
+/_達成度總表.json
+/因子評分庫.json
+/gametora_data/_jp_fallback.log

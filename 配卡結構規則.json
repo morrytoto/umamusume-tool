@@ -1,0 +1,37 @@
+{
+  "_術語口徑": "全檔名稱一律以台服繁中官方用語為準；設施寫全稱（速度／持久力／力量／意志力／智力）。",
+  "version": 1,
+  "updated": "2026-12-09",
+  "note": "配卡結構與換格門檻的唯一真源。前端由 _sim_assets.py 於建置時整份注入（JS 變數 RULE），後端由 _deck_rule.py 讀取；禁止在其他檔案另寫一份同樣的常數或判斷式。改規則只改這一份，再重建頁面。",
+  "six_types": ["速度", "持久力", "力量", "意志力", "智力", "友人團體"],
+  "protect_types": ["智力", "友人團體"],
+  "friend_lock": {
+    "無人島": [["塔可拜茵", "[本能有在咆哮嗎！？]"]],
+    "凱旋門盃": [["佐岳鳴", "[L'aube將至]"]],
+    "U.A.F.": [["都留岐涼花", null]],
+    "青春盃": [["樫本理子", null]],
+    "URA決勝系列賽": [["駿川手綱", null], ["樫本理子", null], ["秋川理事長", null]],
+    "大豐食祭": [["秋川理事長", null]]
+  },
+  "double_speed": {
+    "allowed_dist": ["短距離", "一哩", "中距離"],
+    "forbidden_scenarios": ["無人島"],
+    "donor_types": ["意志力", "力量"],
+    "max_swaps": 1
+  },
+  "swap_threshold": {
+    "min_gain": 8.0,
+    "min_ratio": 0.03,
+    "second_swap_ratio": 0.06,
+    "second_gain_mult": 2.0
+  },
+  "calibration": {
+    "date": "2026-12-09",
+    "sample": "48 馬 × 4 距離 × 4 腳質 = 768 組；貪心近似，六色與雙速兩邊都允許一格同型借滿破",
+    "no_gain_ratio": 0.408,
+    "gain_under_8_ratio": 0.104,
+    "gain_over_20_ratio": 0.249,
+    "chosen": "min_gain 8 分 且 3%：切掉 0–8 分的噪聲帶（約占一成換格），保留面板差一個檔次以上的真實收益",
+    "csv": "%TEMP%\\_audit_ds.csv"
+  }
+}
